@@ -1,3 +1,5 @@
+import type { AiReport } from './ai'
+
 export type View = 'overview' | 'campaign' | 'resident' | 'leads' | 'impact'
 
 export type DemandId = 'latency' | 'upgrade' | 'router' | 'billing' | 'installation'
@@ -224,7 +226,7 @@ export const strategies: Strategy[] = [
   },
 ]
 
-export type LeadStatus = 'new' | 'following' | 'scheduled'
+export type LeadStatus = 'new' | 'following' | 'scheduled' | 'completed'
 
 export interface Lead {
   id: string
@@ -241,12 +243,14 @@ export interface Lead {
   nextStep: string
   script: string
   appointment?: string
+  aiReport?: AiReport
 }
 
 export const statusMeta: Record<LeadStatus, { label: string; color: string }> = {
   new: { label: '新线索', color: 'var(--tomato-9)' },
   following: { label: '待跟进', color: 'var(--amber-9)' },
   scheduled: { label: '已预约', color: 'var(--teal-9)' },
+  completed: { label: '已办理', color: 'var(--indigo-9)' },
 }
 
 export const initialLeads: Lead[] = [

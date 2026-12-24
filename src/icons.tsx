@@ -19,6 +19,8 @@ import {
   RotateCcw,
   Send,
   ShieldCheck,
+  Sparkles,
+  Upload,
   Users,
   Wifi,
   X,
@@ -50,6 +52,8 @@ export type IconName =
   | 'info'
   | 'phone'
   | 'home'
+  | 'upload'
+  | 'sparkles'
 
 const icons: Record<IconName, LucideIcon> = {
   radar: Radar,
@@ -75,6 +79,8 @@ const icons: Record<IconName, LucideIcon> = {
   info: Info,
   phone: Phone,
   home: House,
+  upload: Upload,
+  sparkles: Sparkles,
 }
 
 interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {
